@@ -8,8 +8,13 @@ from sqlalchemy.orm import Session
 
 from database import get_db
 from models import User
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
-SECRET_KEY = "replace-this-with-a-long-random-string"   # move to .env later
+SECRET_KEY = os.getenv("JWT_SECRET")
+if not SECRET_KEY:
+    raise RuntimeError("JWT_SECRET is not set in .env")
 ALGORITHM = "HS256"
 TOKEN_EXPIRE_MINUTES = 60 * 24
 
