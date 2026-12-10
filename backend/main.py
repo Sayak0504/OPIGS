@@ -1039,8 +1039,8 @@ def ask_policy(
             "sources": [],
         }
 
-    hits = rag.search(data.question, rows, top_k=5)
-    hits = [(r, s) for r, s in hits if s > 0.35]
+    hits = rag.search(data.question, rows, top_k=rag.POLICY_TOP_K)
+    hits = [(r, s) for r, s in hits if s > rag.POLICY_MIN_SCORE]
 
     if not hits:
         return {

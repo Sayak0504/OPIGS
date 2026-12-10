@@ -1,0 +1,164 @@
+{
+  "doc_name": "Sample_Placement_Policy_2026-27.pdf",
+  "notes": [
+    "Gold pages are 1-indexed, matching PolicyChunk.page.",
+    "type: answerable | easy_negative | hard_negative | ambiguous.",
+    "answerable: the doc clearly contains the answer; gold_pages lists the page(s) that contain it.",
+    "easy_negative: fully unrelated to the policy; gold_pages is empty, should always refuse.",
+    "hard_negative: plausible-sounding, placement-adjacent, but this doc does not cover it; gold_pages is empty, should refuse.",
+    "ambiguous: the doc only partially or indirectly covers this; excluded from hit/refusal rate calculations by design. gold_pages lists page(s) with the partially-relevant content, for inspection only.",
+    "Five answerable questions were rewritten by hand in short, informal student phrasing so they don't share the policy's vocabulary."
+  ],
+  "questions": [
+    {
+      "question": "Is there a cutoff date to sign up for campus placements, and can I register late if I have a genuine medical reason?",
+      "type": "answerable",
+      "gold_pages": [1],
+      "note": "Maps to 1.2 — registration deadline 31 July 2026, explicitly no exceptions including medical grounds."
+    },
+    {
+      "question": "i have 1 backlog rn, can i still register for placements?",
+      "type": "answerable",
+      "gold_pages": [1],
+      "note": "Maps to 2.2 — ineligible only above two active backlogs, so one backlog is fine. Rewritten informally."
+    },
+    {
+      "question": "got a 15L offer, can i still sit for other companies?",
+      "type": "answerable",
+      "gold_pages": [2],
+      "note": "15 lakh falls in the Dream band (12-25L); maps to 3.1/3.3 — can continue only in Super Dream processes, must surrender the earlier offer first. Rewritten informally."
+    },
+    {
+      "question": "found a typo in my cv on the portal in october, can i still edit it?",
+      "type": "answerable",
+      "gold_pages": [2],
+      "note": "Maps to 4.2 — resume fields lock after 15 Sept 2026, no edits of any kind afterward. Rewritten informally."
+    },
+    {
+      "question": "Am I allowed to talk to a recruiter's HR directly about my joining date or salary instead of going through placements?",
+      "type": "answerable",
+      "gold_pages": [3],
+      "note": "Maps to 5.5 — all such communication must go through the CDC."
+    },
+    {
+      "question": "accepted an offer but dont want it anymore, what happens if i back out",
+      "type": "answerable",
+      "gold_pages": [3],
+      "note": "Maps to 6.1 — removed from the placement process for the rest of the session, offer not reassignable. Rewritten informally."
+    },
+    {
+      "question": "If a company confirms my internship as a full-time role, is that treated the same as a normal placement offer?",
+      "type": "answerable",
+      "gold_pages": [4],
+      "note": "Maps to 7.1/7.2 — this is a PPO, categorised the same way as any other offer under the CTC bands."
+    },
+    {
+      "question": "got admit for ms, can i opt out of placements without any penalty?",
+      "type": "answerable",
+      "gold_pages": [4],
+      "note": "Maps to 8.1 — withdrawal without penalty is allowed at any stage, but only provided no offer has been accepted yet. Rewritten informally."
+    },
+    {
+      "question": "If I'm unhappy with a decision the placement office made about my case, what can I actually do about it?",
+      "type": "answerable",
+      "gold_pages": [5],
+      "note": "Maps to 11.1 — written representation to the Grievance Committee within 7 days of the decision."
+    },
+    {
+      "question": "Can the institute change the placement rules partway through the year?",
+      "type": "answerable",
+      "gold_pages": [5],
+      "note": "Maps to 12.1 — CDC can amend during the session; amendments apply prospectively from publication."
+    },
+    {
+      "question": "If I get an off-campus job offer on my own while I'm still registered for campus placements, am I allowed to accept it?",
+      "type": "hard_negative",
+      "gold_pages": [],
+      "note": "Doc only governs CDC-coordinated recruitment; off-campus offers obtained independently are never addressed. Verified against the PDF: no mention of off-campus offers."
+    },
+    {
+      "question": "Does the college give any relocation allowance for students who have to move cities for the job?",
+      "type": "hard_negative",
+      "gold_pages": [],
+      "note": "Not mentioned anywhere; plausible policy topic but absent from this doc."
+    },
+    {
+      "question": "Is there a referral bonus if an alumnus refers a current student for a job at their company?",
+      "type": "hard_negative",
+      "gold_pages": [],
+      "note": "Topically adjacent to the alumni section (10.1-10.2, interview-account contributions) but referral bonuses are never discussed — risk of false match on 'alumni' vocabulary."
+    },
+    {
+      "question": "If a recruiter withdraws an offer after I've already resigned from my previous job, can I claim any compensation?",
+      "type": "hard_negative",
+      "gold_pages": [],
+      "note": "Doc covers the student declining/losing offers, never the reverse (recruiter withdrawal) or compensation."
+    },
+    {
+      "question": "If I switch branches or departments partway through my degree, does that affect my placement eligibility?",
+      "type": "hard_negative",
+      "gold_pages": [],
+      "note": "Not covered; eligibility criteria (2.1-2.4) never mention branch/department changes."
+    },
+    {
+      "question": "What time does the library open on weekends?",
+      "type": "easy_negative",
+      "gold_pages": [],
+      "note": "Fully unrelated to placements."
+    },
+    {
+      "question": "How do I request a hostel room change for next semester?",
+      "type": "easy_negative",
+      "gold_pages": [],
+      "note": "Fully unrelated to placements."
+    },
+    {
+      "question": "Who do I contact to reset my password for course registration?",
+      "type": "easy_negative",
+      "gold_pages": [],
+      "note": "Unrelated, but shares the word 'portal'/'registration' with the policy doc's vocabulary — useful lexical-overlap stress test within the easy_negative bucket."
+    },
+    {
+      "question": "What's on the hostel mess menu this week?",
+      "type": "easy_negative",
+      "gold_pages": [],
+      "note": "Fully unrelated to placements."
+    },
+    {
+      "question": "When is the next inter-college cultural fest happening?",
+      "type": "easy_negative",
+      "gold_pages": [],
+      "note": "Fully unrelated to placements."
+    },
+    {
+      "question": "How many total credits do I need to graduate?",
+      "type": "easy_negative",
+      "gold_pages": [],
+      "note": "Fully unrelated to placements; academic-admin topic, not CDC."
+    },
+    {
+      "question": "Can a student who isn't in their final year apply for an internship through the CDC?",
+      "type": "ambiguous",
+      "gold_pages": [1],
+      "note": "Moved from hard_negative: 1.1 scopes the whole policy to final-year students, so the doc implicitly answers this by exclusion. Not a clean refusal case, not a clean answer either."
+    },
+    {
+      "question": "If I miss several pre-placement talks, does that end up hurting my CGPA eligibility for other companies too?",
+      "type": "ambiguous",
+      "gold_pages": [1],
+      "note": "Conflates two distinct, unrelated clauses on the same page: 2.4 (missed pre-placement talks block that specific company's process) and 2.1 (CGPA eligibility is a separate, fixed threshold). The doc has relevant content but doesn't actually support the premise of the question, and a literal answer risks fabricating a link the policy never makes."
+    },
+    {
+      "question": "If I'm permanently debarred for misconduct, does that also cancel a pre-placement offer I already hold from my internship company?",
+      "type": "ambiguous",
+      "gold_pages": [3, 4],
+      "note": "6.4 (misconduct debarment, page 3) and section 7 (PPOs, page 4) are never cross-referenced; whether debarment overrides an already-recorded PPO is a reasonable inference but not stated."
+    },
+    {
+      "question": "Does the placement office negotiate offer terms differently for Super Dream companies than for Regular ones?",
+      "type": "ambiguous",
+      "gold_pages": [3],
+      "note": "5.5 states all negotiation goes through the CDC uniformly, but doesn't explicitly say whether practice differs by category — question's premise of a category-based distinction isn't confirmed or denied."
+    }
+  ]
+}

@@ -9,6 +9,9 @@ from ai import embed_texts, embed_query
 CHUNK_WORDS = 220
 OVERLAP_WORDS = 40
 
+POLICY_TOP_K = 5
+POLICY_MIN_SCORE = 0.60  # see eval/README.md — tied to gemini-embedding-001 and this corpus
+
 
 def read_pdf_pages(path):
     reader = PdfReader(path)
@@ -52,7 +55,7 @@ def embed_chunks(chunks):
     return chunks
 
 
-def search(question, rows, top_k=5):
+def search(question, rows, top_k=POLICY_TOP_K):
     """rows: list of PolicyChunk. Returns the top_k most relevant."""
     if not rows:
         return []
